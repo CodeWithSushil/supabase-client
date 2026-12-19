@@ -5,5 +5,13 @@ Supabase client for PHP.
 composer require supabase-php/supabase-client
 ```
 
+## Docs
+
+```php
+$client = new Supabase('url', 'api key');
+$data = $client->getAllPost();
+var_dump($data);
+```
+
 Now Supabase client for PHP move to `supabasephp/supabase` it is still development.
 
