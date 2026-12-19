@@ -6,8 +6,5 @@ namespace Supabase\Client\Exception;
 
 class Exceptions extends Exception
 {
-    public static function Error()
-    {
-        throw new Exception('Error');
-    }
+  // Exception
 }
