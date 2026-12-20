@@ -18,6 +18,13 @@ final class ResponseTest extends TestCase
         self::assertTrue($response->successful());
     }
 
+    public function test_it_decodes_json_arrays(): void
+    {
+        $response = new Response(200, [], '[{"id":1},{"id":2}]');
+
+        self::assertSame([['id' => 1], ['id' => 2]], $response->json());
+    }
+
     public function test_it_returns_null_for_empty_or_non_array_json(): void
     {
         self::assertNull((new Response(204, [], ''))->json());
