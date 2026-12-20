@@ -6,7 +6,7 @@ namespace Supabase\Client;
 
 use RuntimeException;
 
-final readonly class Supabase
+class Supabase
 {
     public function __construct(
         private array $config
