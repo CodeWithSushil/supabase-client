@@ -216,7 +216,7 @@ $result = $client
 
 **Pagination**
 
-Use **"limit()"** and **"offset()"** to paginate results:
+Use **`limit()`** and **`offset()`** to paginate results:
 
 ```php
 $result = $client
