@@ -18,5 +18,15 @@
         }
     ],
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "require-dev": {
+        "laravel/pint": "^1.24",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --no-progress",
+        "format:check": "pint --test",
+        "test": "phpunit"
+    }
 }

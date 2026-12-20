@@ -38,7 +38,7 @@ final class QueryBuilder implements QueryBuilderInterface
         }
 
         foreach ($columns as $column) {
-            if (!preg_match('/^[a-zA-Z_][a-zA-Z0-9_.$]*(\(\))?$/D', $column)) {
+            if (! preg_match('/^[a-zA-Z_][a-zA-Z0-9_.$]*(\(\))?$/D', $column)) {
                 throw new InvalidArgumentException(
                     "Invalid column name: {$column}"
                 );
@@ -50,6 +50,9 @@ final class QueryBuilder implements QueryBuilderInterface
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $values
+     */
     public function insert(array $values): static
     {
         $this->method = 'POST';
@@ -59,6 +62,9 @@ final class QueryBuilder implements QueryBuilderInterface
         return $this;
     }
 
+    /**
+     * @param  array<string, mixed>  $values
+     */
     public function update(array $values): static
     {
         $this->method = 'PATCH';
@@ -76,31 +82,49 @@ final class QueryBuilder implements QueryBuilderInterface
         return $this;
     }
 
+    /**
+     * @param  array<array-key, mixed>  $filters
+     */
     public function eq(array $filters): static
     {
         return $this->addFilters('eq', $filters);
     }
 
+    /**
+     * @param  array<array-key, mixed>  $filters
+     */
     public function neq(array $filters): static
     {
         return $this->addFilters('neq', $filters);
     }
 
+    /**
+     * @param  array<array-key, mixed>  $filters
+     */
     public function gt(array $filters): static
     {
         return $this->addFilters('gt', $filters);
     }
 
+    /**
+     * @param  array<array-key, mixed>  $filters
+     */
     public function gte(array $filters): static
     {
         return $this->addFilters('gte', $filters);
     }
 
+    /**
+     * @param  array<array-key, mixed>  $filters
+     */
     public function lt(array $filters): static
     {
         return $this->addFilters('lt', $filters);
     }
 
+    /**
+     * @param  array<array-key, mixed>  $filters
+     */
     public function lte(array $filters): static
     {
         return $this->addFilters('lte', $filters);
@@ -136,19 +160,19 @@ final class QueryBuilder implements QueryBuilderInterface
         string $column,
         string $direction = 'asc'
     ): static {
-        if (!preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/D', $column)) {
+        if (! preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/D', $column)) {
             throw new InvalidArgumentException('Invalid order column.');
         }
 
         $direction = strtolower($direction);
 
-        if (!in_array($direction, ['asc', 'desc'], true)) {
+        if (! in_array($direction, ['asc', 'desc'], true)) {
             throw new InvalidArgumentException(
                 'Order direction must be asc or desc.'
             );
         }
 
-        $this->params['order'] = $column . '.' . $direction;
+        $this->params['order'] = $column.'.'.$direction;
 
         return $this;
     }
@@ -166,7 +190,7 @@ final class QueryBuilder implements QueryBuilderInterface
     }
 
     /**
-     * @param array<string, mixed> $filters
+     * @param  array<array-key, mixed>  $filters
      */
     private function addFilters(
         string $operator,
@@ -174,15 +198,15 @@ final class QueryBuilder implements QueryBuilderInterface
     ): static {
         foreach ($filters as $column => $value) {
             if (
-                !is_string($column)
-                || !preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/D', $column)
+                ! is_string($column)
+                || ! preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/D', $column)
             ) {
                 throw new InvalidArgumentException(
                     'Invalid filter column.'
                 );
             }
 
-            $this->params[$column] = $operator . '.' . $this->formatValue($value);
+            $this->params[$column] = $operator.'.'.$this->formatValue($value);
         }
 
         return $this;

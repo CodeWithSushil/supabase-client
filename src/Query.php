@@ -21,8 +21,9 @@ final class Query
     /**
      * Execute a PostgREST query.
      *
-     * @param array<string, string> $params
-     * @param array<string, mixed>|null $body
+     * @param  array<string, string>  $params
+     * @param  array<string, mixed>|null  $body
+     * @param  list<string>  $prefer
      */
     public function execute(
         string $table,
@@ -34,10 +35,14 @@ final class Query
     ): Response {
         $this->validateTable($table);
 
-        $endpoint = $this->url . '/rest/v1/' . rawurlencode($table);
+        if ($method === '') {
+            throw new SupabaseException('HTTP method cannot be empty.');
+        }
+
+        $endpoint = $this->url.'/rest/v1/'.rawurlencode($table);
 
         if ($params !== []) {
-            $endpoint .= '?' . http_build_query(
+            $endpoint .= '?'.http_build_query(
                 $params,
                 '',
                 '&',
@@ -46,14 +51,14 @@ final class Query
         }
 
         $headers = [
-            'apikey: ' . $this->apiKey,
-            'Authorization: Bearer ' . $this->token,
+            'apikey: '.$this->apiKey,
+            'Authorization: Bearer '.$this->token,
             'Accept: application/json',
             'Content-Type: application/json',
         ];
 
         if ($prefer !== []) {
-            $headers[] = 'Prefer: ' . implode(',', $prefer);
+            $headers[] = 'Prefer: '.implode(',', $prefer);
         }
 
         if ($single) {
@@ -117,7 +122,15 @@ final class Query
             unset($curl);
 
             throw new ConnectionException(
-                'Supabase connection failed: ' . $error
+                'Supabase connection failed: '.$error
+            );
+        }
+
+        if (! is_string($result)) {
+            unset($curl);
+
+            throw new ConnectionException(
+                'Supabase connection returned an unexpected response.'
             );
         }
 
@@ -134,7 +147,7 @@ final class Query
             $result
         );
 
-        if (!$response->successful()) {
+        if (! $response->successful()) {
             throw new QueryException(
                 $this->extractError($response),
                 $response
@@ -149,7 +162,7 @@ final class Query
         if (
             $table === ''
             || strlen($table) > 63
-            || !preg_match('/^[a-zA-Z_][a-zA-Z0-9_$]*$/D', $table)
+            || ! preg_match('/^[a-zA-Z_][a-zA-Z0-9_$]*$/D', $table)
         ) {
             throw new SupabaseException('Invalid table name.');
         }
@@ -164,6 +177,6 @@ final class Query
         }
 
         return 'Supabase request failed with HTTP status '
-            . $response->status();
+            .$response->status();
     }
 }
