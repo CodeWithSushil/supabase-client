@@ -1,14 +1,14 @@
 {
     "name": "supabase-php/supabase-client",
-    "description": "Supabase Client for PHP.",
+    "description": "Supabase PHP — A simple, lightweight way to query your Supabase database with PHP.",
     "type": "library",
     "require": {
-        "php": "^8.3"
+        "php": "^8.4"
     },
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Supabase\\Client\\": "src/Supabase/"
+            "Supabase\\": "src/"
         }
     },
     "authors": [
