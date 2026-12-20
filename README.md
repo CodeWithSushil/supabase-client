@@ -186,7 +186,7 @@ $result = $client
     ->get();
 ```
 
-> [⚠️WARNING]: Always apply appropriate filters before executing update or delete operations. An unfiltered mutation can affect every row permitted by the database policies.
+> **⚠️ Warning:** Always apply appropriate filters before executing update or delete operations. An unfiltered mutation can affect every row permitted by the database policies.
 
 **Sorting**
 
@@ -323,10 +323,11 @@ echo $body;
 
 The library provides dedicated exceptions:
 
-|Exception| Description|
-|"SupabaseException"| Base library exception|
-|"QueryException"| Database REST API errors|
-|"ConnectionException"| cURL connection errors|
+| Exception | Description |
+| --- | --- |
+| `SupabaseException` | Base exception for Supabase client errors. |
+| `QueryException` | Thrown when the Supabase REST API returns an unsuccessful HTTP response. |
+| `ConnectionException` | Thrown when cURL cannot connect to or communicate with Supabase. |
 
 **Example:**
 
@@ -384,7 +385,8 @@ This library does not bypass PostgreSQL permissions or RLS policies.
 
 #### Project Structure
 
-Supabase/
+```text
+supabase-client/
 ├── src/
 │   ├── Client.php
 │   ├── Query.php
@@ -396,33 +398,14 @@ Supabase/
 │       ├── SupabaseException.php
 │       ├── QueryException.php
 │       └── ConnectionException.php
-├── tests/
-├── examples/
+├── .env.example
+├── .editorconfig
+├── .gitignore
 ├── composer.json
+├── composer.lock
 ├── LICENSE
 └── README.md
-
-#### Testing
-
-Run the test suite:
-
-```bash
-composer test
 ```
-
-Run **PHPStan**:
-
-```bash
-composer analyse
-```
-
-Check coding standards:
-
-```bash
-composer lint
-```
-
-These commands require corresponding Composer scripts to be configured.
 
 #### Limitations
 
