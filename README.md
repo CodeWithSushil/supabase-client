@@ -1,5 +1,14 @@
 # Supabase PHP
 
+[![CI](https://github.com/CodeWithSushil/supabase-client/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/CodeWithSushil/supabase-client/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-PHPUnit-777bb4.svg)](https://github.com/CodeWithSushil/supabase-client/actions/workflows/ci.yml)
+[![Code Quality](https://img.shields.io/badge/code%20quality-PHPStan-blue.svg)](https://github.com/CodeWithSushil/supabase-client/actions/workflows/ci.yml)
+[![Total Downloads](https://img.shields.io/packagist/dt/supabase-php/supabase-client.svg)](https://packagist.org/packages/supabase-php/supabase-client)
+[![Monthly Downloads](https://img.shields.io/packagist/dm/supabase-php/supabase-client.svg)](https://packagist.org/packages/supabase-php/supabase-client)
+[![Latest Version](https://img.shields.io/packagist/v/supabase-php/supabase-client.svg)](https://packagist.org/packages/supabase-php/supabase-client)
+[![PHP Version](https://img.shields.io/packagist/php-v/supabase-php/supabase-client.svg)](https://packagist.org/packages/supabase-php/supabase-client)
+[![License](https://img.shields.io/packagist/l/supabase-php/supabase-client.svg)](LICENSE)
+
 A lightweight, fluent PHP client for interacting with the [Supabase](https://supabase.com/) PostgreSQL database through its REST API (PostgREST).
 
 Designed for simplicity, performance, and ease of use. Built with native PHP cURL without requiring external HTTP clients or database drivers.
