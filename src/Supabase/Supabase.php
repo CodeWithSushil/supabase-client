@@ -18,7 +18,7 @@ class Supabase
 
         if (empty($this->config['url']))
         {
-            throw new Exception('Supabase Project URL required.');
+            throw new \Exception('Supabase Project URL required.');
         }
 
         if (!filter_var($this->config['url'], FILTER_VALIDATE_URL))
