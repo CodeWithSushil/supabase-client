@@ -12,7 +12,7 @@ use JsonException;
 final readonly class Response
 {
     /**
-     * @param array<string, string> $headers
+     * @param  array<string, string>  $headers
      */
     public function __construct(
         private int $statusCode,
@@ -31,9 +31,9 @@ final readonly class Response
     }
 
     /**
-     * @return array<string, mixed>|list<mixed>|null
+     * @return array<array-key, mixed>|null
      */
-    public function json(): array|null
+    public function json(): ?array
     {
         if ($this->body === '') {
             return null;
@@ -53,10 +53,11 @@ final readonly class Response
             );
         }
 
-        if (!is_array($data)) {
+        if (! is_array($data)) {
             return null;
         }
 
+        /** @var array<array-key, mixed> $data */
         return $data;
     }
 

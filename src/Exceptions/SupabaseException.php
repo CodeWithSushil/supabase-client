@@ -6,6 +6,4 @@ namespace Supabase\Exceptions;
 
 use RuntimeException;
 
-class SupabaseException extends RuntimeException
-{
-}
+class SupabaseException extends RuntimeException {}

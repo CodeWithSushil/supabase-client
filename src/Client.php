@@ -16,13 +16,13 @@ final class Client
         private readonly string $url,
         private readonly string $apiKey,
     ) {
-        if (!filter_var($url, FILTER_VALIDATE_URL)) {
+        if (! filter_var($url, FILTER_VALIDATE_URL)) {
             throw new InvalidArgumentException(
                 'Invalid Supabase project URL.'
             );
         }
 
-        if (!str_starts_with($url, 'https://')) {
+        if (! str_starts_with($url, 'https://')) {
             throw new InvalidArgumentException(
                 'Supabase URL must use HTTPS.'
             );
