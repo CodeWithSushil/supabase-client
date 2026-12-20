@@ -1,6 +1,6 @@
 # Supabase PHP
 
-A lightweight, fluent PHP client for interacting with the "Supabase" (https://supabase.com/) PostgreSQL database through its REST API (PostgREST).
+A lightweight, fluent PHP client for interacting with the [Supabase](https://supabase.com/) PostgreSQL database through its REST API (PostgREST).
 
 Designed for simplicity, performance, and ease of use. Built with native PHP cURL without requiring external HTTP clients or database drivers.
 
@@ -186,7 +186,7 @@ $result = $client
     ->get();
 ```
 
-|> [!Warning]: Always apply appropriate filt|> ers before executing update or delete ope|> rations. An unfiltered mutation can affec|> t every row permitted by the database pol|> icies.
+> [⚠️WARNING]: Always apply appropriate filters before executing update or delete operations. An unfiltered mutation can affect every row permitted by the database policies.
 
 **Sorting**
 
@@ -280,52 +280,57 @@ The default timeout is 30 seconds.
 
 **Response Handling**
 
-Every successful query returns a "Supabase\Response" instance.
+Every successful query returns a `Supabase\Response` instance.
 
-Get JSON Data
+**Get JSON Data**
 
+```php
 $response = $client
     ->table('users')
     ->select('*')
     ->get();
 
 $data = $response->json();
+```
 
-Get HTTP Status
+**Get HTTP Status**
 
+```php
 $status = $response->status();
 
 echo $status;
 
-Check Request Success
+// Check Request Success
 
 if ($response->successful()) {
     print_r($response->json());
 }
 
-Access Response Headers
+// Access Response Headers
 
 $contentType = $response->header('Content-Type');
 
 $headers = $response->headers();
 
-Get Raw Response Body
+// Get Raw Response Body
 
 $body = $response->body();
 
 echo $body;
+```
 
-Exception Handling
+#### Exception Handling
 
 The library provides dedicated exceptions:
 
-Exception| Description
-"SupabaseException"| Base library exception
-"QueryException"| Database REST API errors
-"ConnectionException"| cURL connection errors
+|Exception| Description|
+|"SupabaseException"| Base library exception|
+|"QueryException"| Database REST API errors|
+|"ConnectionException"| cURL connection errors|
 
-Example:
+**Example:**
 
+```php
 use Supabase\Exceptions\QueryException;
 use Supabase\Exceptions\ConnectionException;
 use Supabase\Exceptions\SupabaseException;
@@ -353,8 +358,9 @@ try {
 } catch (SupabaseException $e) {
     echo 'Supabase error: ' . $e->getMessage();
 }
+```
 
-Security
+## Security
 
 Security is an important part of this library.
 
@@ -366,7 +372,7 @@ Security is an important part of this library.
 - Supports authenticated user access tokens.
 - Respects Supabase Row Level Security (RLS).
 
-Important security recommendations:
+**Important security recommendations:**
 
 1. Never expose secret or service-role API keys in frontend applications.
 2. Enable appropriate RLS policies on database tables.
@@ -376,7 +382,7 @@ Important security recommendations:
 
 This library does not bypass PostgreSQL permissions or RLS policies.
 
-Project Structure
+#### Project Structure
 
 Supabase/
 ├── src/
@@ -396,27 +402,33 @@ Supabase/
 ├── LICENSE
 └── README.md
 
-Testing
+#### Testing
 
 Run the test suite:
 
+```bash
 composer test
+```
 
-Run PHPStan:
+Run **PHPStan**:
 
+```bash
 composer analyse
+```
 
 Check coding standards:
 
+```bash
 composer lint
+```
 
 These commands require corresponding Composer scripts to be configured.
 
-Limitations
+#### Limitations
 
 This is a lightweight database client, not a complete Supabase SDK.
 
-It currently focuses on:
+**It currently focuses on:**
 
 - PostgreSQL database queries.
 - PostgREST HTTP communication.
@@ -425,7 +437,7 @@ It currently focuses on:
 
 It does not provide Supabase Auth, Storage, Realtime, Edge Functions, or direct PostgreSQL connections.
 
-Contributing
+## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome.
 
@@ -437,17 +449,15 @@ Contributions, bug reports, and feature suggestions are welcome.
 
 Please follow the existing coding standards and include tests for new functionality.
 
-License
+## License
 
-This project is licensed under the MIT License. See "LICENSE" (LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-Author
+## Author
 
 Sushil Kumar
 
-- GitHub: "@sushilk" (https://github.com/sushilk)
-- Website: "sushilkumar.onrender.com" (https://sushilkumar.onrender.com)
+- GitHub: [Sushil Kumar](https://github.com/CodeWithSushil)
+- Website: [https://sushilkumar.onrender.com](https://sushilkumar.onrender.com)
 
 ---
-
-Supabase PHP — A simple, lightweight way to query your Supabase database with PHP.
