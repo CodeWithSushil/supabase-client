@@ -104,8 +104,6 @@ final class Query
                     JSON_THROW_ON_ERROR
                 );
             } catch (JsonException $e) {
-                curl_close($curl);
-
                 throw new SupabaseException(
                     'Unable to encode request body.',
                     previous: $e

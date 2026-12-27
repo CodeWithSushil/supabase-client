@@ -45,4 +45,29 @@ final class ResponseTest extends TestCase
         self::assertSame('application/json', $response->header('content-type'));
         self::assertNull($response->header('missing'));
     }
+
+    public function test_it_exposes_status_body_and_headers(): void
+    {
+        $response = new Response(
+            201,
+            ['Content-Type' => 'application/json', 'X-Request-ID' => '123'],
+            '{"created":true}'
+        );
+
+        self::assertSame(201, $response->status());
+        self::assertSame('{"created":true}', $response->body());
+        self::assertSame(
+            ['Content-Type' => 'application/json', 'X-Request-ID' => '123'],
+            $response->headers()
+        );
+        self::assertSame('123', $response->header('x-request-id'));
+    }
+
+    public function test_successful_status_range_is_two_hundred_only(): void
+    {
+        self::assertFalse((new Response(199, [], ''))->successful());
+        self::assertTrue((new Response(200, [], ''))->successful());
+        self::assertTrue((new Response(299, [], ''))->successful());
+        self::assertFalse((new Response(300, [], ''))->successful());
+    }
 }

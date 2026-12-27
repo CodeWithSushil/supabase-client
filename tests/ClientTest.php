@@ -8,9 +8,25 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Supabase\Client;
+use Supabase\QueryBuilder;
 
 final class ClientTest extends TestCase
 {
+    public function test_it_accepts_a_valid_configuration_and_returns_a_builder(): void
+    {
+        $client = new Client('https://example.com/', 'key');
+
+        self::assertInstanceOf(QueryBuilder::class, $client->table('users'));
+    }
+
+    public function test_it_supports_fluent_authentication_and_timeout_configuration(): void
+    {
+        $client = new Client('https://example.com', 'key');
+
+        self::assertSame($client, $client->setAuth('access-token'));
+        self::assertSame($client, $client->timeout(60));
+    }
+
     #[DataProvider('invalidConfigurations')]
     public function test_it_rejects_invalid_configurations(
         string $url,
